@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Billing | Hotel Management</title>
+    <link rel="stylesheet" href="styleBilling.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">Hotel Management</div>
+
+    <div class="menu">
+        <a href="home.html">Home</a>
+        <a href="reservation.html">Reservation</a>
+        <a href="billing.html" class="active">Billing</a>
+        <a href="history.html">History</a>
+        <a href="bookings.html">Bookings</a>
+        <a href="support.html">Contact Support</a>
+    </div>
+
+    <div class="user">
+        Welcome <span id="username"></span> |
+        <a href="#" onclick="logout()">Logout</a>
+    </div>
+</div>
+
+<!-- BILLING CARD -->
+<div class="container">
+
+    <h2>Billing Summary</h2>
+
+    <!-- BOOKING DETAILS -->
+    <div class="booking-details">
+        <p><strong>Booking ID:</strong> <span id="bookingId"></span></p>
+        <p><strong>Room Type:</strong> <span id="roomType"></span></p>
+        <p><strong>Check-in Date:</strong> <span id="checkin"></span></p>
+        <p><strong>Check-out Date:</strong> <span id="checkout"></span></p>
+        <p><strong>Total Nights:</strong> <span id="nights"></span></p>
+    </div>
+
+    <!-- BILL TABLE -->
+    <table>
+        <tr>
+            <th>Description</th>
+            <th>Amount (₹)</th>
+        </tr>
+        <tr>
+            <td>Room Charges</td>
+            <td id="roomCharge"></td>
+        </tr>
+        <tr>
+            <td>Service Charges</td>
+            <td id="serviceCharge"></td>
+        </tr>
+        <tr>
+            <td>Tax (10%)</td>
+            <td id="tax"></td>
+        </tr>
+        <tr class="total">
+            <td>Total Bill</td>
+            <td id="total"></td>
+        </tr>
+    </table>
+
+    <div class="actions">
+        <button onclick="payBill()">Pay Bill</button>
+    </div>
+
+</div>
+
+<script>
+// ---------------- LOAD DATA ----------------
+let reservation = JSON.parse(localStorage.getItem("reservationData"));
+let user = JSON.parse(localStorage.getItem("registeredUser"));
+
+if (!user) {
+    window.location.href = "index.html";
+}
+
+document.getElementById("username").innerText = user.username;
+
+// ---------------- DISPLAY BILL ----------------
+if (!reservation) {
+    alert("No reservation found. Please make a reservation first.");
+} else {
+
+    document.getElementById("bookingId").innerText = reservation.bookingId;
+    document.getElementById("roomType").innerText = reservation.room;
+    document.getElementById("checkin").innerText = reservation.checkin;
+    document.getElementById("checkout").innerText = reservation.checkout;
+    document.getElementById("nights").innerText = reservation.nights;
+
+    let serviceCharge = 1000;
+    let tax = reservation.roomCharge * 0.10;
+    let total = reservation.roomCharge + serviceCharge + tax;
+
+    document.getElementById("roomCharge").innerText = reservation.roomCharge;
+    document.getElementById("serviceCharge").innerText = serviceCharge;
+    document.getElementById("tax").innerText = tax.toFixed(0);
+    document.getElementById("total").innerText = total.toFixed(0);
+}
+
+// ---------------- LOGOUT ----------------
+function logout() {
+    localStorage.clear();
+    window.location.href = "index.html";
+}
+
+// ---------------- PAYMENT ----------------
+function payBill() {
+    window.location.href = "paybill.html";
+}
+</script>
+
+</body>
+</html>

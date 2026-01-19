@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>History | Hotel Management</title>
+    <link rel="stylesheet" href="styleHistory.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">Hotel Management</div>
+
+    <div class="menu">
+        <a href="home.html">Home</a>
+        <a href="reservation.html">Reservation</a>
+        <a href="billing.html">Billing</a>
+        <a href="history.html" class="active">History</a>
+        <a href="bookings.html">Bookings</a>
+        <a href="support.html">Contact Support</a>
+    </div>
+
+    <div class="user">
+        Welcome <span id="username"></span> |
+        <a href="#" onclick="logout()">Logout</a>
+    </div>
+</div>
+
+<!-- HISTORY TABLE -->
+<div class="container">
+
+    <h2>Booking History</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Booking ID</th>
+                <th>Room Type</th>
+                <th>Check-in</th>
+                <th>Check-out</th>
+                <th>Nights</th>
+                <th>Room Charge</th>
+                <th>Service</th>
+                <th>Tax</th>
+                <th>Total</th>
+                <th>Booking Date</th>
+            </tr>
+        </thead>
+
+        <tbody id="historyBody">
+            <!-- JS will inject rows -->
+        </tbody>
+    </table>
+
+    <p id="noData" class="no-data">No booking history available.</p>
+
+</div>
+
+<script>
+let user = JSON.parse(localStorage.getItem("registeredUser"));
+if (!user) window.location.href = "index.html";
+
+document.getElementById("username").innerText = user.username;
+
+let history = JSON.parse(localStorage.getItem("bookingHistory")) || [];
+let body = document.getElementById("historyBody");
+
+if (history.length === 0) {
+    document.getElementById("noData").style.display = "block";
+} else {
+    document.getElementById("noData").style.display = "none";
+
+    history.forEach(item => {
+        let row = `
+            <tr>
+                <td>${item.bookingId}</td>
+                <td>${item.room}</td>
+                <td>${item.checkin}</td>
+                <td>${item.checkout}</td>
+                <td>${item.nights}</td>
+                <td>₹${item.roomCharge}</td>
+                <td>₹${item.serviceCharge}</td>
+                <td>₹${item.tax}</td>
+                <td>₹${item.total}</td>
+                <td>${item.bookingDate}</td>
+            </tr>
+        `;
+        body.innerHTML += row;
+    });
+}
+
+function logout() {
+    localStorage.clear();
+    window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>

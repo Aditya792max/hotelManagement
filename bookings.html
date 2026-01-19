@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bookings | Hotel Management</title>
+    <link rel="stylesheet" href="styleBookings.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">Hotel Management</div>
+
+    <div class="menu">
+        <a href="home.html">Home</a>
+        <a href="reservation.html">Reservation</a>
+        <a href="billing.html">Billing</a>
+        <a href="history.html">History</a>
+        <a href="bookings.html" class="active">Bookings</a>
+        <a href="support.html">Contact Support</a>
+    </div>
+
+    <div class="user">
+        Welcome <span id="username"></span> |
+        <a href="#" onclick="logout()">Logout</a>
+    </div>
+</div>
+
+<!-- BOOKINGS TABLE -->
+<div class="container">
+
+    <h2>Upcoming Bookings</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Reservation ID</th>
+                <th>Check-in Date</th>
+                <th>Check-out Date</th>
+                <th>Room Number</th>
+            </tr>
+        </thead>
+
+        <tbody id="bookingsTable">
+            <!-- JS inserts rows -->
+        </tbody>
+    </table>
+
+    <p id="noBookings" class="no-data">No upcoming bookings found.</p>
+
+</div>
+
+<script>
+// ---------------- SESSION ----------------
+let user = JSON.parse(localStorage.getItem("registeredUser"));
+if (!user) window.location.href = "index.html";
+
+document.getElementById("username").innerText = user.username;
+
+// ---------------- LOAD BOOKINGS ----------------
+let history = JSON.parse(localStorage.getItem("bookingHistory")) || [];
+let table = document.getElementById("bookingsTable");
+
+let today = new Date().toISOString().split("T")[0];
+let hasBookings = false;
+
+history.forEach(booking => {
+
+    // upcoming bookings only
+    if (booking.checkout >= today) {
+        hasBookings = true;
+
+        let row = `
+            <tr>
+                <td>${booking.bookingId}</td>
+                <td>${booking.checkin}</td>
+                <td>${booking.checkout}</td>
+                <td>${booking.roomNumber}</td>
+            </tr>
+        `;
+
+        table.innerHTML += row;
+    }
+});
+
+if (!hasBookings) {
+    document.getElementById("noBookings").style.display = "block";
+}
+
+// ---------------- LOGOUT ----------------
+function logout() {
+    localStorage.clear();
+    window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>

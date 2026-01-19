@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Home | Hotel Management</title>
+    <link rel="stylesheet" href="styleHome.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+
+    <div class="logo">
+        Hotel Management
+    </div>
+
+    <div class="menu">
+        <a href="home.html" class="active">Home</a>
+        <a href="reservation.html">Reservation</a>
+        <a href="billing.html">Billing</a>
+        <a href="history.html">History</a>
+        <a href="bookings.html">Bookings</a>
+        <a href="support.html">Contact Support</a>
+    </div>
+
+    <div class="user">
+        Welcome <span id="username"></span>
+        |
+        <a href="#" onclick="logout()">Logout</a>
+    </div>
+
+</div>
+
+<!-- MAIN DASHBOARD -->
+<div class="dashboard">
+
+    <h2>Dashboard</h2>
+    <p class="subtitle">
+        Manage your hotel bookings and reservations easily.
+    </p>
+
+    <div class="cards">
+
+        <div class="card-box">
+            <h3>Reservation</h3>
+            <p>Create and manage room reservations.</p>
+            <a href="reservation.html">Go →</a>
+        </div>
+
+        <div class="card-box">
+            <h3>Billing</h3>
+            <p>View invoices and payment details.</p>
+            <a href="billing.html">Go →</a>
+        </div>
+
+        <div class="card-box">
+            <h3>Bookings</h3>
+            <p>Check current and upcoming bookings.</p>
+            <a href="bookings.html">Go →</a>
+        </div>
+
+        <div class="card-box">
+            <h3>History</h3>
+            <p>View your previous bookings.</p>
+            <a href="history.html">Go →</a>
+        </div>
+
+        <div class="card-box">
+            <h3>Support</h3>
+            <p>Need help? Contact support.</p>
+            <a href="support.html">Go →</a>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+let user = JSON.parse(localStorage.getItem("registeredUser"));
+
+if (!user) {
+    window.location.href = "index.html";
+} else {
+    document.getElementById("username").innerText = user.username;
+}
+
+function logout() {
+    localStorage.removeItem("registeredUser");
+    window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>

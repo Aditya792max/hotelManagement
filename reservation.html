@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Reservation | Hotel Management</title>
+    <link rel="stylesheet" href="styleReservation.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">Hotel Management</div>
+
+    <div class="menu">
+        <a href="home.html">Home</a>
+        <a href="reservation.html" class="active">Reservation</a>
+        <a href="billing.html">Billing</a>
+        <a href="history.html">History</a>
+        <a href="bookings.html">Bookings</a>
+        <a href="support.html">Contact Support</a>
+    </div>
+
+    <div class="user">
+        Welcome <span id="username"></span> |
+        <a href="#" onclick="logout()">Logout</a>
+    </div>
+</div>
+
+<!-- RESERVATION CARD -->
+<div class="container">
+
+    <h2>Room Reservation</h2>
+
+    <!-- ❌ NO ONSUBMIT -->
+    <form id="reservationForm">
+
+        <label>Check-in Date</label>
+        <input type="date" id="checkin" required>
+
+        <label>Check-out Date</label>
+        <input type="date" id="checkout" required>
+
+        <label>Number of Guests</label>
+        <input type="number" id="guests" min="1" required>
+
+        <label>Room Preference</label>
+        <select id="room" required>
+            <option value="">Select Room</option>
+            <option>Single Room</option>
+            <option>Double Room</option>
+            <option>Deluxe Room</option>
+            <option>Suite</option>
+        </select>
+
+        <h3>Personal Information</h3>
+
+        <label>Name</label>
+        <input type="text" id="name" required>
+
+        <label>Mobile</label>
+        <div class="mobile">
+            <select>
+                <option>+91</option>
+                <option>+1</option>
+                <option>+44</option>
+            </select>
+
+            <input type="text"
+                   id="mobile"
+                   placeholder="10 digit number"
+                   oninput="validateMobile()"
+                   required>
+        </div>
+
+        <p class="error" id="mobileError"></p>
+
+        <div class="actions">
+            <!-- ❌ NOT SUBMIT -->
+            <button type="button" onclick="reserveRoom()">Reserve</button>
+        </div>
+
+    </form>
+
+</div>
+
+<script>
+// ---------------- SESSION CHECK ----------------
+let user = JSON.parse(localStorage.getItem("registeredUser"));
+
+if (!user) {
+    window.location.href = "index.html";
+} else {
+    document.getElementById("username").innerText = user.username;
+}
+
+// ---------------- SET MIN DATE ----------------
+let today = new Date().toISOString().split("T")[0];
+document.getElementById("checkin").setAttribute("min", today);
+
+// ---------------- LOGOUT ----------------
+function logout() {
+    localStorage.removeItem("registeredUser");
+    window.location.href = "index.html";
+}
+
+// ---------------- MOBILE VALIDATION ----------------
+function validateMobile() {
+    let mobile = document.getElementById("mobile");
+    let error = document.getElementById("mobileError");
+
+    mobile.value = mobile.value.replace(/[^0-9]/g, "");
+
+    if (mobile.value.length !== 10) {
+        error.innerText = "Mobile number must be exactly 10 digits";
+        return false;
+    }
+
+    error.innerText = "";
+    return true;
+}
+
+// ---------------- RESERVATION ----------------
+function reserveRoom() {
+
+    let checkin = document.getElementById("checkin").value;
+    let checkout = document.getElementById("checkout").value;
+    let room = document.getElementById("room").value;
+    let name = document.getElementById("name").value;
+    let mobile = document.getElementById("mobile").value;
+
+    if (!checkin || !checkout || !room || !name || !mobile) {
+        alert("Please fill all fields");
+        return;
+    }
+
+    if (!validateMobile()) {
+        alert("Enter valid mobile number");
+        return;
+    }
+
+    if (checkout <= checkin) {
+        alert("Check-out date must be after check-in date");
+        return;
+    }
+
+    let inDate = new Date(checkin);
+    let outDate = new Date(checkout);
+    let nights = (outDate - inDate) / (1000 * 60 * 60 * 24);
+
+    let pricePerNight = 0;
+    if (room === "Single Room") pricePerNight = 1500;
+    if (room === "Double Room") pricePerNight = 2500;
+    if (room === "Deluxe Room") pricePerNight = 3000;
+    if (room === "Suite") pricePerNight = 5000;
+
+    let roomCharge = nights * pricePerNight;
+
+    let bookingId = "BOOK" + Math.floor(100000 + Math.random() * 900000);
+
+    let reservationData = {
+        bookingId,
+        name,
+        mobile,
+        checkin,
+        checkout,
+        nights,
+        room,
+        roomCharge
+    };
+
+    // 🔥 SAVE TO LOCAL STORAGE
+    localStorage.setItem("reservationData", JSON.stringify(reservationData));
+
+    console.log("Reservation saved:", reservationData);
+
+    alert("Reservation Successful\nBooking ID: " + bookingId);
+
+    // 🔥 REDIRECT
+    window.location.href = "billing.html";
+}
+</script>
+
+</body>
+</html>

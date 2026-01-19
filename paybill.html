@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pay Bill</title>
+    <link rel="stylesheet" href="paybill.css">
+</head>
+
+<body>
+
+<div class="pay-container">
+
+    <h2>Payment</h2>
+
+    <p>Total Amount: <strong id="amount"></strong></p>
+
+    <label>Card Number</label>
+    <input type="text" placeholder="XXXX XXXX XXXX XXXX">
+
+    <label>Expiry Date</label>
+    <input type="month">
+
+    <label>CVV</label>
+    <input type="password" maxlength="3">
+
+    <button onclick="payNow()">Pay Now</button>
+
+</div>
+
+<script>
+let reservation = JSON.parse(localStorage.getItem("reservationData"));
+
+if (!reservation) {
+    alert("No reservation found");
+    window.location.href = "home.html";
+}
+
+// calculate final bill
+let serviceCharge = 1000;
+let tax = reservation.roomCharge * 0.10;
+let total = reservation.roomCharge + serviceCharge + tax;
+
+document.getElementById("amount").innerText = "₹" + total.toFixed(0);
+
+function payNow() {
+
+    // get history or create new
+    let history = JSON.parse(localStorage.getItem("bookingHistory")) || [];
+
+    // add completed booking
+    history.push({
+        bookingId: reservation.bookingId,
+        room: reservation.room,
+        checkin: reservation.checkin,
+        checkout: reservation.checkout,
+        nights: reservation.nights,
+        roomCharge: reservation.roomCharge,
+        serviceCharge: serviceCharge,
+        tax: tax.toFixed(0),
+        total: total.toFixed(0),
+        bookingDate: new Date().toISOString().split("T")[0]
+    });
+
+    // save history
+    localStorage.setItem("bookingHistory", JSON.stringify(history));
+
+    // clear current reservation
+    localStorage.removeItem("reservationData");
+
+    alert("Payment Successful!");
+
+    // redirect
+    window.location.href = "history.html";
+}
+</script>
+
+</body>
+</html>

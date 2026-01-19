@@ -1,0 +1,139 @@
+* {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    margin: 0;
+    background: #f8f9fa;
+}
+
+/* ---------- NAVBAR ---------- */
+
+.navbar {
+    height: 64px;
+    background: #ffffff;
+    border-bottom: 1px solid #dadce0;
+    display: flex;
+    align-items: center;
+    padding: 0 40px;
+}
+
+.logo {
+    font-weight: bold;
+    color: #1a73e8;
+    font-size: 18px;
+    margin-right: 40px;
+}
+
+.menu a {
+    margin-right: 22px;
+    text-decoration: none;
+    color: #5f6368;
+    font-size: 14px;
+}
+
+.menu a:hover,
+.menu .active {
+    color: #1a73e8;
+}
+
+.user {
+    margin-left: auto;
+    font-size: 14px;
+    color: #5f6368;
+}
+
+.user a {
+    color: #1a73e8;
+    text-decoration: none;
+}
+
+/* ---------- FORM CARD ---------- */
+
+.container {
+    width: 450px;
+    background: #ffffff;
+    margin: 50px auto;
+    padding: 35px;
+    border-radius: 10px;
+    border: 1px solid #dadce0;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+h3 {
+    margin-top: 25px;
+}
+
+label {
+    display: block;
+    margin-top: 12px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 6px;
+    border-radius: 4px;
+    border: 1px solid #dadce0;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: #1a73e8;
+}
+
+.actions {
+    text-align: right;
+    margin-top: 25px;
+}
+
+button {
+    background: #1a73e8;
+    color: white;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1669c1;
+}
+
+/* ---------- SUCCESS ---------- */
+
+.success-box {
+    display: none;
+    text-align: center;
+    margin-top: 30px;
+}
+
+.success-box h3 {
+    color: #188038;
+}
+.error {
+    color: #d93025;
+    font-size: 12px;
+    text-align: left;
+    margin-top: 4px;
+}
+
+.mobile {
+    display: flex;
+    gap: 8px;
+}
+
+.mobile select {
+    width: 30%;
+}
+
+.mobile input {
+    width: 70%;
+}

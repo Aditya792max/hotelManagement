@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Customer Support | Hotel Management</title>
+    <link rel="stylesheet" href="styleSupport.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">Hotel Management</div>
+
+    <div class="menu">
+        <a href="home.html">Home</a>
+        <a href="reservation.html">Reservation</a>
+        <a href="billing.html">Billing</a>
+        <a href="history.html">History</a>
+        <a href="bookings.html">Bookings</a>
+        <a href="support.html" class="active">Contact Support</a>
+    </div>
+
+    <div class="user">
+        Welcome <span id="username"></span> |
+        <a href="#" onclick="logout()">Logout</a>
+    </div>
+</div>
+
+<!-- SUPPORT CONTENT -->
+<div class="container">
+
+    <h2>Customer Support</h2>
+
+    <!-- CONTACT DETAILS -->
+    <div class="support-box">
+        <h3>Contact Information</h3>
+        <p><strong>Contact Number:</strong> +91 98765 43210</p>
+        <p><strong>Email ID:</strong> support@hotelmanagement.com</p>
+        <p><strong>Address:</strong>  
+            Hotel Management Ltd,<br>
+            Park Street, Kolkata – 700016,<br>
+            West Bengal, India
+        </p>
+    </div>
+
+    <!-- FEEDBACK FORM -->
+    <div class="support-box">
+        <h3>Feedback</h3>
+
+        <label>Rate your stay</label>
+        <select id="rating">
+            <option value="">Select Rating</option>
+            <option>1 - Very Poor</option>
+            <option>2 - Poor</option>
+            <option>3 - Average</option>
+            <option>4 - Good</option>
+            <option>5 - Excellent</option>
+        </select>
+
+        <label>Write your feedback</label>
+        <textarea id="feedback" rows="4" placeholder="Share your experience..."></textarea>
+
+        <button onclick="submitFeedback()">Submit Feedback</button>
+
+        <p id="successMsg" class="success"></p>
+    </div>
+
+</div>
+
+<script>
+// ---------------- SESSION ----------------
+let user = JSON.parse(localStorage.getItem("registeredUser"));
+
+if (!user) {
+    window.location.href = "index.html";
+}
+
+document.getElementById("username").innerText = user.username;
+
+// ---------------- LOGOUT ----------------
+function logout() {
+    localStorage.clear();
+    window.location.href = "index.html";
+}
+
+// ---------------- FEEDBACK ----------------
+function submitFeedback() {
+    let rating = document.getElementById("rating").value;
+    let feedback = document.getElementById("feedback").value;
+
+    if (!rating || !feedback) {
+        alert("Please provide rating and feedback");
+        return;
+    }
+
+    let feedbackData = {
+        user: user.username,
+        rating: rating,
+        feedback: feedback,
+        date: new Date().toISOString().split("T")[0]
+    };
+
+    let feedbackList =
+        JSON.parse(localStorage.getItem("feedbackList")) || [];
+
+    feedbackList.push(feedbackData);
+
+    localStorage.setItem("feedbackList", JSON.stringify(feedbackList));
+
+    document.getElementById("successMsg").innerText =
+        "Thank you for your feedback!";
+
+    document.getElementById("rating").value = "";
+    document.getElementById("feedback").value = "";
+}
+</script>
+
+</body>
+</html>

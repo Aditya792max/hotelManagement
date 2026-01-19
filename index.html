@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Google Style Login & Registration</title>
+    <link rel="stylesheet" href="styleIndex.css">
+</head>
+
+<body>
+
+<!-- LOGIN CARD -->
+<div class="card" id="loginCard">
+
+    <h2>Sign in</h2>
+    <p class="subtitle">Use your account</p>
+
+    <form onsubmit="return loginUser()">
+        <input type="text" placeholder="Username" required>
+        <input type="password" placeholder="Password" required>
+
+        <div class="actions">
+            <button type="submit">Next</button>
+        </div>
+    </form>
+
+    <p class="link" onclick="showRegister()">Create account</p>
+</div>
+
+
+<!-- REGISTER CARD -->
+<div class="card" id="registerCard" style="display:none;">
+
+    <h2>Create your Account</h2>
+    <p class="subtitle">Continue to Registration</p>
+
+    <form id="regForm" onsubmit="return registerUser()">
+
+        <input type="text" placeholder="Full name" maxlength="50" required>
+
+        <input type="email" placeholder="Email address" required>
+
+        <div class="mobile">
+            <select>
+                <option>+91</option>
+                <option>+1</option>
+                <option>+44</option>
+            </select>
+            <input type="text" id="mobile"
+       placeholder="Phone number"
+       oninput="validateMobile()"
+       required>
+<p class="error" id="mobileError"></p>
+        </div>
+
+
+
+        <!-- USERNAME -->
+        <input type="text" id="userid"
+               placeholder="Username (5–20 characters)"
+               oninput="validateUsername()" required>
+        <p class="error" id="userError"></p>
+
+        <!-- PASSWORD -->
+        <input type="password" id="password"
+               placeholder="Password"
+               oninput="validatePassword()" required>
+        <p class="error" id="passError"></p>
+
+        <!-- CONFIRM PASSWORD -->
+        <input type="password" id="confirm"
+               placeholder="Confirm password"
+               oninput="validateConfirm()" required>
+        <p class="error" id="confirmError"></p>
+
+        <div class="actions">
+            <button type="submit">Create account</button>
+        </div>
+    </form>
+
+    <p class="link" onclick="showLogin()">Back to login</p>
+
+    <div id="success" class="success">
+        <h3>Consumer Registration successful.</h3>
+        <p id="generatedId"></p>
+    </div>
+
+</div>
+
+<script>
+// ---------------- PAGE SWITCH ----------------
+function showRegister() {
+    document.getElementById("loginCard").style.display = "none";
+    document.getElementById("registerCard").style.display = "block";
+}
+
+function showLogin() {
+    document.getElementById("registerCard").style.display = "none";
+    document.getElementById("loginCard").style.display = "block";
+}
+
+// ---------------- VALIDATIONS ----------------
+function validateUsername() {
+    let user = document.getElementById("userid").value;
+    let error = document.getElementById("userError");
+
+    if (user.length < 5 || user.length > 20) {
+        error.innerText = "Username must be between 5 and 20 characters";
+        return false;
+    }
+    error.innerText = "";
+    return true;
+}
+
+function validatePassword() {
+    let pass = document.getElementById("password").value;
+    let error = document.getElementById("passError");
+
+    let regex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*[\W_]).{1,30}$/;
+
+    if (!regex.test(pass)) {
+        error.innerText =
+            "Password must contain uppercase, lowercase and special character";
+        return false;
+    }
+    error.innerText = "";
+    return true;
+}
+
+function validateConfirm() {
+    let pass = document.getElementById("password").value;
+    let confirm = document.getElementById("confirm").value;
+    let error = document.getElementById("confirmError");
+
+    if (confirm !== pass) {
+        error.innerText = "Passwords do not match";
+        return false;
+    }
+    error.innerText = "";
+    return true;
+}
+
+function validateMobile() {
+    let mobile = document.getElementById("mobile");
+    let error = document.getElementById("mobileError");
+
+    mobile.value = mobile.value.replace(/[^0-9]/g, "");
+
+    if (mobile.value.length !== 10) {
+        error.innerText = "Mobile number must be exactly 10 digits";
+        return false;
+    }
+    error.innerText = "";
+    return true;
+}
+
+// ---------------- REGISTRATION ----------------
+function registerUser() {
+
+    if (
+        !validateUsername() ||
+        !validateMobile() ||
+        !validatePassword() ||
+        !validateConfirm()
+    ) {
+        alert("Please fix the errors before submitting");
+        return false;
+    }
+
+    let userData = {
+        fullname: document.querySelector('input[placeholder="Full name"]').value,
+        email: document.querySelector('input[type="email"]').value,
+        mobile: document.getElementById("mobile").value,
+        username: document.getElementById("userid").value,
+        password: document.getElementById("password").value
+    };
+
+    // store in localStorage
+    localStorage.setItem("registeredUser", JSON.stringify(userData));
+
+    let userId = "CUST" + Math.floor(100000 + Math.random() * 900000);
+
+    document.getElementById("regForm").style.display = "none";
+    document.getElementById("success").style.display = "block";
+    document.getElementById("generatedId").innerText =
+        "User ID: " + userId;
+
+    return false;
+}
+
+// ---------------- LOGIN ----------------
+function loginUser() {
+
+    let inputUsername =
+        document.querySelector('#loginCard input[type="text"]').value;
+
+    let inputPassword =
+        document.querySelector('#loginCard input[type="password"]').value;
+
+    let storedUser = localStorage.getItem("registeredUser");
+
+    if (!storedUser) {
+        alert("No user registered yet");
+        return false;
+    }
+
+    let user = JSON.parse(storedUser);
+
+    if (
+        inputUsername === user.username &&
+        inputPassword === user.password
+    ) {
+        alert("Login successful");
+        window.location.href = "home.html";
+    } else {
+        alert("Invalid username or password");
+    }
+
+    return false;
+}
+</script>
+
+
+</body>
+</html>
